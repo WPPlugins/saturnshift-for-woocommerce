@@ -1,10 +1,10 @@
-=== SaturnShift for WooCommerce ===
+=== SaturnShift - USDC, USDT & Card Payments for WooCommerce ===
 Contributors: saturnshift
 Tags: payments, cryptocurrency, usdc, ach, stablecoin
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,8 @@ store to your SaturnShift account and then stays out of the way:
 * **On-chain receipt.** Crypto orders show the settlement network and a block
   explorer link on the order, in "My Account", and in order emails.
 * **Manage everything in SaturnShift.** Refunds, reporting, invoices, settlements,
-  payment links, analytics and customers all live in your SaturnShift dashboard.
+  payment links, analytics, customers and QuickBooks accounting sync all live in
+  your SaturnShift dashboard.
 
 You need a SaturnShift account to use this plugin. You can create one for free
 during the connect step if you don't have one yet.
@@ -105,12 +106,18 @@ checkout experiences, and is compatible with High-Performance Order Storage.
 
 == Changelog ==
 
+= 1.0.1 =
+* Updated the plugin name and description (supported payment methods, and QuickBooks accounting sync in the SaturnShift dashboard). No functional changes.
+
 = 1.0.0 =
 * Initial release: one-click Connect (OAuth + PKCE, no keys), hosted checkout
   redirect, order sync via signed webhooks, refunds from WooCommerce, on-chain
   receipts, block checkout and HPOS support.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Display name update only; no functional changes.
 
 = 1.0.0 =
 Initial release.

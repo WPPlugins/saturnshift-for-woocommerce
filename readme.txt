@@ -1,36 +1,48 @@
-=== SaturnShift - USDC, USDT & Card Payments for WooCommerce ===
+=== SaturnShift - Accept Cards, ACH, USDC & USDT on WooCommerce ===
 Contributors: saturnshift
-Tags: payments, cryptocurrency, usdc, ach, stablecoin
+Tags: usdc, usdt, stablecoin, woocommerce, payment gateway
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accept cards, ACH, USDC and USDT through SaturnShift. Checkout, refunds and reporting all live in your SaturnShift dashboard.
+Accept cards, ACH, USDC and USDT on WooCommerce through one checkout. Connect your SaturnShift account in one click, no API keys.
 
 == Description ==
 
-SaturnShift for WooCommerce is a connector, not a second dashboard. It links your
-store to your SaturnShift account and then stays out of the way:
+Accept cards, bank payments (ACH), and stablecoins (USDC and USDT) on your WooCommerce store through a single checkout and a single platform.
 
-* **Connect once, no keys.** Click "Connect with SaturnShift", approve, and the
-  plugin pulls your enabled payment methods (cards, ACH, USDC, USDT), branding
-  and surcharge rules, and registers its webhook automatically. There are no API
-  keys or secrets to copy.
-* **Same checkout.** At "Place Order" the buyer is sent to your hosted SaturnShift
-  checkout, the exact one you already use, then returned to your order page.
-* **Orders stay in sync.** Signed webhooks move each order between Pending, Paid,
-  Failed, Expired and Refunded.
-* **On-chain receipt.** Crypto orders show the settlement network and a block
-  explorer link on the order, in "My Account", and in order emails.
-* **Manage everything in SaturnShift.** Refunds, reporting, invoices, settlements,
-  payment links, analytics, customers and QuickBooks accounting sync all live in
-  your SaturnShift dashboard.
+SaturnShift for WooCommerce connects your store to your SaturnShift account in one click. There are no API keys to copy and no second system to reconcile. You choose which payment methods to offer, and they appear at your normal WooCommerce checkout.
 
-You need a SaturnShift account to use this plugin. You can create one for free
-during the connect step if you don't have one yet.
+Unlike a crypto-only gateway, SaturnShift brings cards, ACH and stablecoins together in one platform. Take a card, a bank payment, or a stablecoin on the same checkout, and manage all of it, refunds, reporting, settlements, invoices and payment links, in one place.
+
+**What your customers can pay with**
+
+* Credit and debit cards
+* Bank payments (ACH)
+* USDC and USDT stablecoins, accepted on Ethereum, Base, Polygon and Arbitrum
+
+**How it works**
+
+* **Connect once, no keys.** Click "Connect with SaturnShift", approve, and the plugin pulls in the payment methods you have enabled, along with your branding and surcharge rules, and registers its webhook automatically. There are no API keys or secrets to copy.
+* **Same checkout.** At "Place Order" the buyer completes payment on your hosted SaturnShift checkout, then returns to your order page.
+* **Orders stay in sync.** Signed webhooks move each order between Pending, Paid, Failed, Expired and Refunded.
+* **On-chain receipt.** Stablecoin orders show the settlement network and a block explorer link on the order, in "My Account", and in order emails.
+* **Refunds.** Refund card and stablecoin orders from WooCommerce or from your SaturnShift dashboard.
+
+**Everything else lives in SaturnShift**
+
+Reporting, invoices, settlements, payment links, analytics, customers, and native QuickBooks Online accounting sync all live in your SaturnShift dashboard. The plugin stays lightweight so your store stays fast.
+
+**Works with your checkout**
+
+Supports both the classic checkout and the WooCommerce Cart & Checkout blocks, and is compatible with High-Performance Order Storage.
+
+**Requirements**
+
+You need a SaturnShift account to use this plugin. You can create one for free during the connect step if you don't have one yet. Orders are settled in USD; if your store currency is not supported, the plugin shows a notice and hides itself at checkout until you switch to a supported one.
 
 == External services ==
 
@@ -73,38 +85,43 @@ Privacy Policy: https://www.saturnshift.io/privacy
 
 == Frequently Asked Questions ==
 
-= Do I need API keys? =
-No. Connecting uses a one-click OAuth approval (the same pattern as "Sign in with"
-buttons). There are no keys or secrets to copy or store.
+= Do I have to accept crypto to use this plugin? =
+No. You choose which methods to offer. Enable only cards and bank payments if you like, or add USDC and USDT when you are ready. Whatever you enable in SaturnShift is what appears at checkout.
 
-= Do I configure payment methods here? =
-No. Whatever you enable in SaturnShift (cards, ACH, USDC, USDT) is what shows at
-checkout. The plugin mirrors your SaturnShift configuration.
+= Which payment methods can my customers use? =
+Credit and debit cards, bank payments (ACH), and USDC and USDT stablecoins.
+
+= Which networks are USDC and USDT accepted on? =
+Ethereum, Base, Polygon and Arbitrum. SaturnShift handles the payment flow across supported networks, so your WooCommerce integration does not need separate network-specific configuration.
+
+= Do I need API keys? =
+No. Connecting uses a one-click OAuth approval (the same pattern as "Sign in with" buttons). There are no keys or secrets to copy or store.
 
 = Which currencies are supported? =
-Orders are settled in USD. If your store currency isn't supported, the plugin
-shows a notice and hides itself at checkout until you switch to a supported one.
+Orders are settled in USD. If your store currency isn't supported, the plugin shows a notice and hides itself at checkout until you switch to a supported one.
 
 = Where do I issue refunds? =
-You can click Refund on the WooCommerce order, which forwards the request to
-SaturnShift, or refund directly in your SaturnShift dashboard. Either way the
-WooCommerce order is updated to Refunded when the refund settles.
+You can click Refund on the WooCommerce order, which forwards the request to SaturnShift, or refund directly in your SaturnShift dashboard. Either way the WooCommerce order is updated to Refunded when the refund settles.
 
 = Is customer card or bank data stored in WordPress? =
-No. Payment details are entered on SaturnShift's hosted checkout, never on your
-WordPress site.
+No. Payment details are entered on SaturnShift's hosted checkout, never on your WordPress site.
 
 = Does it work with the block-based checkout? =
-Yes. The plugin supports both the classic and block (Cart & Checkout blocks)
-checkout experiences, and is compatible with High-Performance Order Storage.
+Yes. The plugin supports both the classic and block (Cart & Checkout blocks) checkout experiences, and is compatible with High-Performance Order Storage.
+
+= Can it sync with QuickBooks? =
+Yes. SaturnShift includes native QuickBooks Online sync, so payments and refunds can flow into your books.
 
 == Screenshots ==
 
-1. The one-click "Connect with SaturnShift" panel in WooCommerce payment settings.
-2. Connected state showing the enabled payment methods pulled from SaturnShift.
-3. On-chain payment receipt with a block explorer link on the order-received page.
+1. Connect your SaturnShift account in one click from WooCommerce payment settings. No API keys.
+2. Your enabled methods, cards, ACH, USDC and USDT, pulled in from SaturnShift.
+3. Stablecoin orders show the settlement network and a block explorer link.
 
 == Changelog ==
+
+= 1.0.2 =
+* Listing and description update for clarity on supported payment methods (cards, ACH, USDC and USDT on WooCommerce). No functional changes.
 
 = 1.0.1 =
 * Updated the plugin name and description (supported payment methods, and QuickBooks accounting sync in the SaturnShift dashboard). No functional changes.
@@ -115,6 +132,9 @@ checkout experiences, and is compatible with High-Performance Order Storage.
   receipts, block checkout and HPOS support.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Listing and description update only; no functional changes.
 
 = 1.0.1 =
 Display name update only; no functional changes.

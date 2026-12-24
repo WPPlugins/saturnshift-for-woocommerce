@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: SaturnShift - Accept Cards, ACH, USDC & USDT on WooCommerce
+ * Plugin Name: SaturnShift - Accept Cards, ACH, USDC & USDT for WooCommerce
  * Plugin URI:  https://www.saturnshift.io/woocommerce
  * Description: Accept cards, ACH, USDC and USDT through SaturnShift. A thin connector: checkout, refunds, reporting, settlements and payment links all live in SaturnShift. Connect your store, and nothing is configured twice.
- * Version:     1.0.3
+ * Version:     1.0.4
  * Author:      SaturnShift
  * Author URI:  https://www.saturnshift.io
  * License:     GPL-2.0-or-later
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // No direct access.
 }
 
-define( 'SATURNSHIFT_WC_VERSION', '1.0.3' );
+define( 'SATURNSHIFT_WC_VERSION', '1.0.4' );
 define( 'SATURNSHIFT_WC_FILE', __FILE__ );
 define( 'SATURNSHIFT_WC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SATURNSHIFT_WC_URL', plugin_dir_url( __FILE__ ) );

@@ -7,9 +7,20 @@
  * is provided by PHP via window.SaturnShiftOrderStatus.
  */
 ( function () {
-    var cfg = window.SaturnShiftOrderStatus;
     var el = document.getElementById( 'saturnshift-onchain' );
-    if ( ! el || ! cfg || ! cfg.rest ) {
+    if ( ! el ) {
+        return;
+    }
+    // The config rides on the element (works on block themes, where the inline
+    // window.SaturnShiftOrderStatus copy can be dropped); the global is the fallback.
+    var cfg = null;
+    try {
+        cfg = JSON.parse( el.getAttribute( 'data-saturnshift-config' ) || 'null' );
+    } catch ( e ) {
+        cfg = null;
+    }
+    cfg = cfg || window.SaturnShiftOrderStatus;
+    if ( ! cfg || ! cfg.rest ) {
         return;
     }
 

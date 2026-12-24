@@ -35,6 +35,25 @@ class SaturnShift_Order_Display {
      * per-order config, from print_auto_refresh().
      */
     public static function register_assets() {
+        self::register_handles();
+
+        $is_order_page = ( function_exists( 'is_order_received_page' ) && is_order_received_page() )
+            || ( function_exists( 'is_view_order_page' ) && is_view_order_page() );
+        if ( $is_order_page ) {
+            wp_enqueue_style( self::ASSET_HANDLE );
+        }
+    }
+
+    /**
+     * Register the stylesheet and poll script once. Called from wp_enqueue_scripts AND from
+     * print_auto_refresh(): a block theme renders the page content BEFORE wp_enqueue_scripts
+     * runs, so on those themes the handles did not exist yet when the order block asked for
+     * them, and the poll never started (the spinner turned forever).
+     */
+    private static function register_handles() {
+        if ( wp_script_is( self::ASSET_HANDLE, 'registered' ) ) {
+            return;
+        }
         wp_register_style(
             self::ASSET_HANDLE,
             SATURNSHIFT_WC_URL . 'assets/css/order-status.css',
@@ -48,12 +67,6 @@ class SaturnShift_Order_Display {
             SATURNSHIFT_WC_VERSION,
             true
         );
-
-        $is_order_page = ( function_exists( 'is_order_received_page' ) && is_order_received_page() )
-            || ( function_exists( 'is_view_order_page' ) && is_view_order_page() );
-        if ( $is_order_page ) {
-            wp_enqueue_style( self::ASSET_HANDLE );
-        }
     }
 
     /** Extract the display data, or null if this order has no on-chain hash. */
@@ -150,8 +163,11 @@ class SaturnShift_Order_Display {
             ),
         );
 
-        // Enqueue the poll script (registered in register_assets) and hand it this
-        // order's config. The stylesheet is already enqueued for this page there.
+        // Register here too: on a block theme this runs before wp_enqueue_scripts, when
+        // the handles do not exist yet. The order's config travels on the element itself
+        // (data-saturnshift-config), so it reaches the script however the theme orders
+        // rendering; the inline copy is kept for themes that already worked.
+        self::register_handles();
         wp_enqueue_style( self::ASSET_HANDLE );
         wp_enqueue_script( self::ASSET_HANDLE );
         wp_add_inline_script(
@@ -161,7 +177,8 @@ class SaturnShift_Order_Display {
         );
 
         printf(
-            '<div id="saturnshift-onchain"><div class="saturnshift-onchain-notice"><span class="saturnshift-spinner" aria-hidden="true"></span><span>%s</span></div></div>',
+            '<div id="saturnshift-onchain" data-saturnshift-config="%s"><div class="saturnshift-onchain-notice"><span class="saturnshift-spinner" aria-hidden="true"></span><span>%s</span></div></div>',
+            esc_attr( wp_json_encode( $config ) ),
             esc_html__( 'Please wait. We\'re confirming your payment and retrieving your transaction details. They will appear here automatically; no need to refresh.', 'saturnshift-for-woocommerce' )
         );
     }

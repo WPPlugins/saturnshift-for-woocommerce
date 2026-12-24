@@ -1,10 +1,10 @@
-=== SaturnShift - Accept Cards, ACH, USDC & USDT on WooCommerce ===
+=== SaturnShift - Accept Cards, ACH, USDC & USDT for WooCommerce ===
 Contributors: saturnshift
 Tags: usdc, usdt, stablecoin, woocommerce, payment gateway
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ Yes. SaturnShift includes native QuickBooks Online sync, so payments and refunds
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed: on block themes the order confirmation page could keep showing "Please wait" after the payment was confirmed, because the status check never started. The transaction details now appear on their own, without a refresh.
+
 = 1.0.3 =
 * The order confirmation page now keeps checking for the on-chain payment details for up to five minutes, and says so plainly if they are still on the way, instead of stopping after one minute.
 * The network fee added to stablecoin orders is now labelled "Network fee" (or "Processing and network fees" when processing fees are passed to the customer), instead of "Processing fee".
@@ -138,6 +141,9 @@ Yes. SaturnShift includes native QuickBooks Online sync, so payments and refunds
   receipts, block checkout and HPOS support.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Fixes the order confirmation page waiting indefinitely on block themes.
 
 = 1.0.3 =
 Clearer order confirmation for stablecoin payments: longer wait for on-chain details, "Network fee" label and network names.

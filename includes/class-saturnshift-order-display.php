@@ -73,7 +73,7 @@ class SaturnShift_Order_Display {
             'hash'    => $hash,
             'network' => $network,
             'asset'   => $order->get_meta( '_saturnshift_asset' ),
-            'url'     => saturnshift_get_explorer_url( $network, $hash ),
+            'url'     => saturnshift_order_explorer_url( $order, $network, $hash ),
         );
     }
 
@@ -83,7 +83,8 @@ class SaturnShift_Order_Display {
             $parts[] = $d['asset'];
         }
         if ( ! empty( $d['network'] ) ) {
-            $parts[] = 'on ' . $d['network'];
+            /* translators: %s: network name, e.g. Polygon */
+            $parts[] = sprintf( __( 'on %s', 'saturnshift-for-woocommerce' ), saturnshift_network_label( $d['network'] ) );
         }
         return implode( ' ', $parts );
     }
@@ -133,7 +134,8 @@ class SaturnShift_Order_Display {
      * Show a "please wait" notice and silently poll for the on-chain details,
      * injecting the Payment block in place once they arrive — no page reloads.
      * The poll stops when the details are ready, or when the order is paid by a
-     * rail with no hash (card/ACH), and is bounded overall (~60s).
+     * rail with no hash (card/ACH), and is bounded overall (~5 minutes, after
+     * which it tells the customer to refresh rather than spinning forever).
      */
     private static function print_auto_refresh( $order ) {
         $config = array(
@@ -144,6 +146,7 @@ class SaturnShift_Order_Display {
                 'payment'     => __( 'Payment', 'saturnshift-for-woocommerce' ),
                 'paid_with'   => __( 'Paid with', 'saturnshift-for-woocommerce' ),
                 'transaction' => __( 'Transaction', 'saturnshift-for-woocommerce' ),
+                'still_confirming' => __( 'Your payment is still being confirmed. Refresh this page in a minute to see the transaction details.', 'saturnshift-for-woocommerce' ),
             ),
         );
 
@@ -198,11 +201,12 @@ class SaturnShift_Order_Display {
 
         $network = $order->get_meta( '_saturnshift_network' );
         return new WP_REST_Response( array(
-            'ready'   => true,
-            'hash'    => $hash,
-            'network' => $network,
-            'asset'   => $order->get_meta( '_saturnshift_asset' ),
-            'url'     => saturnshift_get_explorer_url( $network, $hash ),
+            'ready'         => true,
+            'hash'          => $hash,
+            'network'       => $network,
+            'network_label' => saturnshift_network_label( $network ),
+            'asset'         => $order->get_meta( '_saturnshift_asset' ),
+            'url'           => saturnshift_order_explorer_url( $order, $network, $hash ),
         ), 200 );
     }
 

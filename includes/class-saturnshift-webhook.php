@@ -214,8 +214,20 @@ class SaturnShift_Webhook {
             return; // no surcharge (fee off, or already aligned)
         }
 
+        /*
+          Name the line for what it is. With "pass fees to customer" off, the only
+          surcharge is the blockchain network fee, and calling that a processing
+          fee told customers the merchant charged them for processing when it had
+          not. The surcharge is the network fee when it matches `amount.gas_fee`
+          (to the cent); otherwise it also carries the processing fee.
+        */
+        $gas_fee  = isset( $amount['gas_fee'] ) ? round( (float) $amount['gas_fee'], 2 ) : null;
+        $fee_name = ( null !== $gas_fee && abs( $surcharge - $gas_fee ) < 0.01 )
+            ? __( 'Network fee', 'saturnshift-for-woocommerce' )
+            : __( 'Processing and network fees', 'saturnshift-for-woocommerce' );
+
         $fee = new WC_Order_Item_Fee();
-        $fee->set_name( __( 'Processing fee', 'saturnshift-for-woocommerce' ) );
+        $fee->set_name( $fee_name );
         $fee->set_total( (string) $surcharge );
         $fee->set_tax_status( 'none' );
         $order->add_item( $fee );
@@ -259,13 +271,19 @@ class SaturnShift_Webhook {
         $order->update_meta_data( '_saturnshift_tx_hash', $hash );
         if ( $network ) { $order->update_meta_data( '_saturnshift_network', $network ); }
         if ( $asset ) { $order->update_meta_data( '_saturnshift_asset', $asset ); }
+        // SaturnShift sends the explorer link for the environment the payment was on
+        // (mainnet or testnet). Kept only if it is an https URL ending in this hash.
+        $sent_url = isset( $data['explorer_url'] ) ? (string) $data['explorer_url'] : '';
+        if ( '' !== $sent_url && 0 === strpos( $sent_url, 'https://' ) && false !== stripos( $sent_url, $hash ) ) {
+            $order->update_meta_data( '_saturnshift_explorer_url', esc_url_raw( $sent_url ) );
+        }
 
-        $explorer = self::explorer_url( $network, $hash );
+        $explorer = saturnshift_order_explorer_url( $order, $network, $hash );
         $note     = sprintf(
-            /* translators: 1: asset (e.g. USDC), 2: network (e.g. BASE), 3: tx hash */
+            /* translators: 1: asset (e.g. USDC), 2: network (e.g. Polygon), 3: tx hash */
             __( 'On-chain settlement: %1$s on %2$s. Tx: %3$s', 'saturnshift-for-woocommerce' ),
             $asset ? $asset : __( 'crypto', 'saturnshift-for-woocommerce' ),
-            $network ? $network : __( 'network', 'saturnshift-for-woocommerce' ),
+            $network ? saturnshift_network_label( $network ) : __( 'network', 'saturnshift-for-woocommerce' ),
             $hash
         );
         if ( $explorer ) {

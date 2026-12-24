@@ -3,7 +3,7 @@
  * Plugin Name: SaturnShift - Accept Cards, ACH, USDC & USDT on WooCommerce
  * Plugin URI:  https://www.saturnshift.io/woocommerce
  * Description: Accept cards, ACH, USDC and USDT through SaturnShift. A thin connector: checkout, refunds, reporting, settlements and payment links all live in SaturnShift. Connect your store, and nothing is configured twice.
- * Version:     1.0.2
+ * Version:     1.0.3
  * Author:      SaturnShift
  * Author URI:  https://www.saturnshift.io
  * License:     GPL-2.0-or-later
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // No direct access.
 }
 
-define( 'SATURNSHIFT_WC_VERSION', '1.0.2' );
+define( 'SATURNSHIFT_WC_VERSION', '1.0.3' );
 define( 'SATURNSHIFT_WC_FILE', __FILE__ );
 define( 'SATURNSHIFT_WC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SATURNSHIFT_WC_URL', plugin_dir_url( __FILE__ ) );
@@ -145,6 +145,42 @@ function saturnshift_get_explorer_url( $network, $hash ) {
     $base = isset( $map[ $key ] ) ? $map[ $key ] : '';
     $url  = ( $base && $hash ) ? $base . $hash : '';
     return apply_filters( 'saturnshift_explorer_url', $url, $network, $hash );
+}
+
+/**
+ * Explorer URL for an order's on-chain payment. Prefers the link SaturnShift
+ * sent with the payment webhook (`explorer_url`), because SaturnShift knows
+ * whether the payment was on a testnet and the plugin does not; falls back to
+ * the mainnet map above for payments recorded before that field existed.
+ */
+function saturnshift_order_explorer_url( $order, $network, $hash ) {
+    $stored = $order ? (string) $order->get_meta( '_saturnshift_explorer_url' ) : '';
+    if ( '' !== $stored && 0 === strpos( $stored, 'https://' ) ) {
+        return $stored;
+    }
+    return saturnshift_get_explorer_url( $network, $hash );
+}
+
+/**
+ * Customer-facing network name for a SaturnShift network code (POLY -> Polygon).
+ * Unknown codes are returned as given.
+ */
+function saturnshift_network_label( $network ) {
+    $labels = array(
+        'BASE'     => 'Base',
+        'ETH'      => 'Ethereum',
+        'ETHEREUM' => 'Ethereum',
+        'ARB'      => 'Arbitrum',
+        'ARBITRUM' => 'Arbitrum',
+        'POLY'     => 'Polygon',
+        'POLYGON'  => 'Polygon',
+        'MATIC'    => 'Polygon',
+        'OP'       => 'Optimism',
+        'OPTIMISM' => 'Optimism',
+        'AVAX'     => 'Avalanche',
+    );
+    $key = strtoupper( (string) $network );
+    return isset( $labels[ $key ] ) ? $labels[ $key ] : (string) $network;
 }
 
 /**

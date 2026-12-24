@@ -2,9 +2,9 @@
 Contributors: saturnshift
 Tags: usdc, usdt, stablecoin, woocommerce, payment gateway
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,12 @@ Yes. SaturnShift includes native QuickBooks Online sync, so payments and refunds
 
 == Changelog ==
 
+= 1.0.3 =
+* The order confirmation page now keeps checking for the on-chain payment details for up to five minutes, and says so plainly if they are still on the way, instead of stopping after one minute.
+* The network fee added to stablecoin orders is now labelled "Network fee" (or "Processing and network fees" when processing fees are passed to the customer), instead of "Processing fee".
+* Networks are shown by name (for example "USDC on Polygon" instead of "USDC on POLY") on the confirmation page, My Account, emails and order notes.
+* Transaction links use the block explorer link sent by SaturnShift, so test-network payments open the matching test explorer.
+
 = 1.0.2 =
 * Listing and description update for clarity on supported payment methods (cards, ACH, USDC and USDT on WooCommerce). No functional changes.
 
@@ -132,6 +138,9 @@ Yes. SaturnShift includes native QuickBooks Online sync, so payments and refunds
   receipts, block checkout and HPOS support.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Clearer order confirmation for stablecoin payments: longer wait for on-chain details, "Network fee" label and network names.
 
 = 1.0.2 =
 Listing and description update only; no functional changes.
